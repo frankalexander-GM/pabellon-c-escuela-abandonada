@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c37umnqy7pc7k"]
+
+[ext_resource type="Script" path="res://scripts/fuse_box.gd" id="1_fusebox"]
+[ext_resource type="AudioStream" uid="uid://cxup4wjx4w7id" path="res://assets/audio/switch_heavy.wav" id="2_switch"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fusebox"]
+albedo_color = Color(0.35, 0.37, 0.4, 1)
+metallic = 0.6
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_fusebox"]
+size = Vector3(0.5, 0.7, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fusebox"]
+size = Vector3(0.5, 0.7, 0.25)
+
+[node name="FuseBox" type="StaticBody3D" unique_id=1410847534]
+collision_layer = 2
+script = ExtResource("1_fusebox")
+indicator_light = NodePath("IndicatorLight")
+prompt_text = null
+one_shot = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1156198826]
+material_override = SubResource("StandardMaterial3D_fusebox")
+mesh = SubResource("BoxMesh_fusebox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=151127551]
+shape = SubResource("BoxShape3D_fusebox")
+
+[node name="IndicatorLight" type="OmniLight3D" parent="." unique_id=494215547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.15)
+light_color = Color(1, 0.1, 0.1, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="SwitchSound" type="AudioStreamPlayer3D" parent="." unique_id=2143593246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+stream = ExtResource("2_switch")
+unit_size = 3.0
+max_distance = 15.0

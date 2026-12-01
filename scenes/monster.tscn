@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://dxmrq8jni4ecd"]
+
+[ext_resource type="Script" path="res://scripts/monster.gd" id="1_monster"]
+[ext_resource type="AudioStream" uid="uid://f1ks5p4pi0ab" path="res://assets/audio/monster_growl.wav" id="2_growl"]
+[ext_resource type="AudioStream" uid="uid://ba6ihdqw0rcmu" path="res://assets/audio/monster_step.wav" id="3_step"]
+[ext_resource type="AudioStream" uid="uid://b1j3to07406fw" path="res://assets/audio/jumpscare_scream.wav" id="4_scream"]
+[ext_resource type="Texture2D" uid="uid://cguc5xucn6sj8" path="res://assets/textures/shadow_blob.png" id="5_shadow"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_monster"]
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_monster"]
+radius = 0.4
+height = 2.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.1, 0.1, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+radius = 0.06
+height = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground_shadow"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.6)
+albedo_texture = ExtResource("5_shadow")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_ground_shadow"]
+size = Vector2(1.8, 1.8)
+
+[node name="Monster" type="CharacterBody3D" unique_id=281637753]
+script = ExtResource("1_monster")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1073719260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_monster")
+
+[node name="Visual" type="Node3D" parent="." unique_id=968161341]
+
+[node name="Body" type="MeshInstance3D" parent="Visual" unique_id=1879880523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+material_override = SubResource("StandardMaterial3D_body")
+mesh = SubResource("CapsuleMesh_monster")
+
+[node name="EyeL" type="MeshInstance3D" parent="Visual" unique_id=482895230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.85, -0.33)
+material_override = SubResource("StandardMaterial3D_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Visual" unique_id=543992831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.85, -0.33)
+material_override = SubResource("StandardMaterial3D_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="GroundShadow" type="MeshInstance3D" parent="." unique_id=705199828]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.03, 0)
+material_override = SubResource("StandardMaterial3D_ground_shadow")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ground_shadow")
+
+[node name="AuraLight" type="OmniLight3D" parent="." unique_id=1741016370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(1, 0.12, 0.08, 1)
+light_energy = 0.0
+omni_range = 4.5
+
+[node name="SightRay" type="RayCast3D" parent="." unique_id=941791778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+target_position = Vector3(0, 0, -3)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1215634710]
+path_desired_distance = 0.5
+target_desired_distance = 0.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1359044937]
+
+[node name="GrowlPlayer" type="AudioStreamPlayer3D" parent="." unique_id=277344206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("2_growl")
+volume_db = -16.0
+unit_size = 6.0
+max_distance = 30.0
+
+[node name="StepPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1839431403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+stream = ExtResource("3_step")
+unit_size = 6.0
+max_distance = 25.0
+
+[node name="ScreamPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1671454613]
+process_mode = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+stream = ExtResource("4_scream")
+unit_size = 8.0
+max_distance = 40.0
+
+[node name="JumpscareCamPoint" type="Marker3D" parent="." unique_id=1211046047]
+
+[node name="JumpscareLight" type="SpotLight3D" parent="." unique_id=1225813668]
+transform = Transform3D(1, 0, 0, 0, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0, 0.35, -0.55)
+visible = false
+light_color = Color(1, 0.08, 0.05, 1)
+light_energy = 0.0
+spot_angle = 55.0

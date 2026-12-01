@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://baea714gxeojk"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://scssl8jfiicb" path="res://assets/textures/vignette.png" id="2_vignette"]
+[ext_resource type="Texture2D" uid="uid://djwa7ooplhmuf" path="res://assets/textures/blood_screen.png" id="3_blood"]
+[ext_resource type="Shader" uid="uid://bito852l3ro4q" path="res://assets/shaders/tv_static.gdshader" id="4_static"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_static"]
+shader = ExtResource("4_static")
+shader_parameter/noise_scale = 240.0
+shader_parameter/flicker_rate = 30.0
+
+[node name="HUD" type="CanvasLayer" unique_id=1702678046]
+process_mode = 3
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="BatteryBar" type="ProgressBar" parent="." unique_id=1989741584]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 224.0
+offset_bottom = 48.0
+value = 100.0
+show_percentage = false
+
+[node name="FusesLabel" type="Label" parent="." unique_id=1114740985]
+offset_left = 24.0
+offset_top = 54.0
+offset_right = 324.0
+offset_bottom = 84.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Fusibles: 0 / 4"
+
+[node name="RechargeLabel" type="Label" parent="." unique_id=1211037644]
+offset_left = 24.0
+offset_top = 84.0
+offset_right = 424.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(1, 0.75, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+
+[node name="ZoneLabel" type="Label" parent="." unique_id=843314611]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.78, 0.66, 0.66, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+
+[node name="PromptLabel" type="Label" parent="." unique_id=68194168]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=33287472]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_vignette")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="WhisperLabel" type="Label" parent="." unique_id=33420523]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -170.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.85, 0.72, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="SpottedLabel" type="Label" parent="." unique_id=1104922572]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 64.0
+offset_right = 450.0
+offset_bottom = 112.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.12, 0.12, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="BloodScreen" type="TextureRect" parent="." unique_id=1434128628]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_blood")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StaticRect" type="ColorRect" parent="." unique_id=1980816546]
+visible = false
+material = SubResource("ShaderMaterial_static")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Overlay" type="Control" parent="." unique_id=1706464392]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Overlay" unique_id=333864141]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78)
+
+[node name="Title" type="Label" parent="Overlay" unique_id=504614963]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -120.0
+offset_right = 450.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Overlay" unique_id=1560703400]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -20.0
+offset_right = 450.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Pulsa R para reiniciar"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="Overlay" unique_id=200248106]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = 40.0
+offset_right = 160.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "REINTENTAR"
+
+[node name="MenuButton" type="Button" parent="Overlay" unique_id=43146712]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = 100.0
+offset_right = 160.0
+offset_bottom = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "MENÚ PRINCIPAL"

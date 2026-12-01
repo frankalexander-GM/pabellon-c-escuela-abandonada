@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/collectible.gd" id="1_collect"]
+[ext_resource type="AudioStream" path="res://assets/audio/tape_pickup.wav" id="2_pickup"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_vhs"]
+albedo_color = Color(0.045, 0.045, 0.05, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_label"]
+albedo_color = Color(0.82, 0.79, 0.7, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(0.19, 0.045, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_label"]
+size = Vector3(0.13, 0.006, 0.07)
+
+[sub_resource type="BoxShape3D" id="BoxShape_pickup"]
+size = Vector3(0.17, 0.07, 0.13)
+
+[node name="Collectible" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_collect")
+pickup_sound = ExtResource("2_pickup")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_body")
+material_override = SubResource("Mat_vhs")
+
+[node name="Label" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0)
+mesh = SubResource("BoxMesh_label")
+material_override = SubResource("Mat_label")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_pickup")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 0.25
+omni_range = 0.9
+
+[node name="Pickup" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_pickup")
+volume_db = -4.0
+unit_size = 2.0
+max_distance = 6.0

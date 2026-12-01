@@ -1,0 +1,251 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Concrete034/Concrete034_1K-JPG_Color.jpg" id="1_color"]
+[ext_resource type="Texture2D" path="res://assets/textures/Concrete034/Concrete034_1K-JPG_NormalGL.jpg" id="2_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/Concrete034/Concrete034_1K-JPG_Roughness.jpg" id="3_rough"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="4_flicker"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/collectible.tscn" id="6_collect"]
+[ext_resource type="PackedScene" path="res://scenes/locker.tscn" id="7_locker"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="8_hud"]
+
+[sub_resource type="Environment" id="Environment_psx"]
+background_mode = 1
+background_color = Color(0.004, 0.005, 0.008, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.12, 0.14, 0.18, 1)
+ambient_light_energy = 0.2
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.1, 0.11, 0.13, 1)
+fog_light_energy = 0.6
+fog_density = 0.07
+fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+uv1_triplanar = true
+uv1_scale = Vector3(0.33, 0.33, 0.33)
+texture_filter = 0
+albedo_texture = ExtResource("1_color")
+normal_enabled = true
+normal_texture = ExtResource("2_normal")
+roughness_texture = ExtResource("3_rough")
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+uv1_triplanar = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+texture_filter = 0
+albedo_texture = ExtResource("1_color")
+normal_enabled = true
+normal_texture = ExtResource("2_normal")
+roughness_texture = ExtResource("3_rough")
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_ceiling"]
+uv1_triplanar = true
+uv1_scale = Vector3(0.33, 0.33, 0.33)
+texture_filter = 0
+albedo_color = Color(0.55, 0.55, 0.6, 1)
+albedo_texture = ExtResource("1_color")
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.28, 0.17, 0.09, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_debris"]
+albedo_color = Color(0.42, 0.4, 0.36, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_slab"]
+size = Vector3(8, 0.4, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape_slab"]
+size = Vector3(8, 0.4, 34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+size = Vector3(0.4, 3, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape_side"]
+size = Vector3(0.4, 3, 34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_end"]
+size = Vector3(8, 3, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_end"]
+size = Vector3(8, 3, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plank"]
+size = Vector3(1.6, 0.06, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_debris"]
+size = Vector3(0.45, 0.3, 0.4)
+
+[node name="SchoolLevel" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_psx")
+
+[node name="PlayerStart" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 12)
+
+[node name="HUD" parent="." instance=ExtResource("8_hud")]
+
+[node name="Collectibles" type="Node3D" parent="."]
+
+[node name="VHS_1" parent="Collectibles" instance=ExtResource("6_collect")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.03, 8)
+item_id = "vhs_1"
+
+[node name="VHS_2" parent="Collectibles" instance=ExtResource("6_collect")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.03, 3)
+item_id = "vhs_2"
+
+[node name="VHS_3" parent="Collectibles" instance=ExtResource("6_collect")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.03, -2)
+item_id = "vhs_3"
+
+[node name="VHS_4" parent="Collectibles" instance=ExtResource("6_collect")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.03, -8)
+item_id = "vhs_4"
+
+[node name="VHS_5" parent="Collectibles" instance=ExtResource("6_collect")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.03, -14)
+item_id = "vhs_5"
+
+[node name="Lockers" type="Node3D" parent="."]
+
+[node name="Locker_1" parent="Lockers" instance=ExtResource("7_locker")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.55, 0, 6)
+
+[node name="Locker_2" parent="Lockers" instance=ExtResource("7_locker")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.55, 0, -5)
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Floor"]
+mesh = SubResource("BoxMesh_slab")
+material_override = SubResource("Mat_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Floor"]
+shape = SubResource("BoxShape_slab")
+
+[node name="Ceiling" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Ceiling"]
+mesh = SubResource("BoxMesh_slab")
+material_override = SubResource("Mat_ceiling")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Ceiling"]
+shape = SubResource("BoxShape_slab")
+
+[node name="WallLeft" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WallLeft"]
+mesh = SubResource("BoxMesh_side")
+material_override = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WallLeft"]
+shape = SubResource("BoxShape_side")
+
+[node name="WallRight" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WallRight"]
+mesh = SubResource("BoxMesh_side")
+material_override = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WallRight"]
+shape = SubResource("BoxShape_side")
+
+[node name="WallSouth" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 17)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WallSouth"]
+mesh = SubResource("BoxMesh_end")
+material_override = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WallSouth"]
+shape = SubResource("BoxShape_end")
+
+[node name="WallNorth" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -17)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WallNorth"]
+mesh = SubResource("BoxMesh_end")
+material_override = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WallNorth"]
+shape = SubResource("BoxShape_end")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Plank_1" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, 1.2, 0.03, 9.5)
+mesh = SubResource("BoxMesh_plank")
+material_override = SubResource("Mat_wood")
+
+[node name="Plank_2" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -2.1, 0.03, 2)
+
+[node name="Plank_3" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 2.6, 0.03, -6)
+
+[node name="Plank_4" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, -1.5, 0.03, -11.5)
+
+[node name="Rubble_1" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.15, 6.8)
+mesh = SubResource("BoxMesh_debris")
+material_override = SubResource("Mat_debris")
+
+[node name="Rubble_2" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.8192, 0, -0.5736, 0, 1, 0, 0.5736, 0, 0.8192, -3.2, 0.15, -3.2)
+mesh = SubResource("BoxMesh_debris")
+material_override = SubResource("Mat_debris")
+
+[node name="Rubble_3" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.15, -13.5)
+mesh = SubResource("BoxMesh_debris")
+material_override = SubResource("Mat_debris")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Fluoro_1" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -12)
+light_color = Color(1, 0.97, 0.88, 1)
+light_energy = 1.0
+shadow_enabled = true
+omni_range = 7.0
+
+[node name="Fluoro_2" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -4)
+light_color = Color(1, 0.97, 0.88, 1)
+light_energy = 1.0
+omni_range = 7.0
+
+[node name="Fluoro_3" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 4)
+light_color = Color(1, 0.97, 0.88, 1)
+light_energy = 1.1
+shadow_enabled = true
+omni_range = 7.0
+script = ExtResource("4_flicker")
+base_energy = 1.1
+flicker_strength = 0.6
+flicker_speed = 9.0
+
+[node name="Fluoro_4" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 12)
+light_color = Color(1, 0.97, 0.88, 1)
+light_energy = 0.9
+omni_range = 6.5

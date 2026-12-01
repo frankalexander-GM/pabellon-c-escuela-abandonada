@@ -1,0 +1,90 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/flashlight_click.wav" id="2_click"]
+[ext_resource type="AudioStream" path="res://assets/audio/heartbeat.wav" id="3_heartbeat"]
+[ext_resource type="AudioStream" path="res://assets/audio/recharge_loop.wav" id="4_recharge"]
+[ext_resource type="Script" path="res://scripts/fps_arms.gd" id="5_arms_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="QuadMesh" id="QuadMesh_blood_drop"]
+size = Vector2(0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blood"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.55, 0.02, 0.03, 1)
+billboard_mode = 1
+cull_mode = 2
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 75.0
+near = 0.05
+
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.12, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.0
+shadow_enabled = true
+spot_range = 18.0
+spot_angle = 28.0
+
+[node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 3
+
+[node name="Arms" type="Node3D" parent="Head/Camera3D"]
+script = ExtResource("5_arms_script")
+
+[node name="FootstepsPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+unit_size = 4.0
+max_distance = 20.0
+
+[node name="FlashlightClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_click")
+volume_db = -6.0
+
+[node name="HeartbeatPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_heartbeat")
+volume_db = -18.0
+
+[node name="RechargeSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_recharge")
+volume_db = -9.0
+
+[node name="BloodBurst" type="CPUParticles3D" parent="."]
+process_mode = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+emitting = false
+amount = 36
+lifetime = 1.0
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+mesh = SubResource("QuadMesh_blood_drop")
+material_override = SubResource("StandardMaterial3D_blood")
+direction = Vector3(0, 1, 0)
+spread = 75.0
+gravity = Vector3(0, -12, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.5
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+color = Color(0.55, 0.02, 0.03, 1)

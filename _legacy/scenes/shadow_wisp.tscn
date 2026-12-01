@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/shadow_wisp.gd" id="1_wisp_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/shadow_blob.png" id="2_blob_tex"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_wisp"]
+size = Vector2(2.2, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wisp"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.7)
+albedo_texture = ExtResource("2_blob_tex")
+cull_mode = 2
+disable_receive_shadows = true
+
+[node name="ShadowWisp" type="Node3D"]
+script = ExtResource("1_wisp_script")
+
+[node name="ShadowPatch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.03, 0)
+mesh = SubResource("QuadMesh_wisp")
+material_override = SubResource("Mat_wisp")
+cast_shadow = 0
